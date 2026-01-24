@@ -58,19 +58,48 @@ class Show:
     def check(self, user_position, user_letter, lives):
         if(all(user_letter != i for i in Show.word)):
             Show.update_hangman(self, lives)
+            print("Oh no! You've lost a life.")
+            Show.hint(self)
             return
         else:
             user_position = int(user_position) - 1
             location = Show.word.index(user_letter)
             if (location == user_position):
+                print("Great work!")
                 print(Show.update_word(self, user_position, user_letter))
                 return
             else:
                 Show.update_hangman(self, lives)
+                print("Oh no! You've lost a life.")
+                Show.hint(self)
                 return
     
     def check_win(self):
         return (all("#" != i for i in Show.word_arr))
+    
+    def hint(self):
+        #"bad", "gym", "eat", "one", "two", "ten", "fun", "war", "day", "eel"
+        match Show.word:
+            case "bad":
+                print("HINT: Of poor quality or a low standard")
+            case "gym":
+                print("HINT: A place for physical education")
+            case "eat":
+                print("HINT: To chew and ingest food")
+            case "one":
+                print("HINT: meaning singular")
+            case "two":
+                print("HINT: A synonym for binary")
+            case "ten":
+                print("HINT: A two digit numbers whose digits make up the binary number system")
+            case "fun":
+                print("HINT: To have a good time")
+            case "war":
+                print("HINT: A state of armed conflict")
+            case "day":
+                print("HINT: When the sun is up")
+            case "eel":
+                print("HINT: A snake like fish with an elongated body")
             
 
             
