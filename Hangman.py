@@ -13,6 +13,7 @@ def main():
     print("Empty hangman as shown: ")
     caller.update_hangman("")
     
+    # Game flow
     lives = 6
     while(True):
         guess = input("Take your best guess! Enter a position (1-3), space, then a letter: ")
@@ -22,15 +23,15 @@ def main():
         caller.check(guess_position, guess_letter, lives)
         lives -= 1
 
+        #check to see if player lost
         if(lives == 0):
             print("Unfortunately you have lost :(")
             exit()
+        # check to see if win has been reached
         if(caller.check_win()):
             break
 
-       # ask_hint = input("Would you like to see the hint? Enter 1 for yes, anything other number for no: ")
-        #if(int(ask_hint) == 1):
-         #   caller.hint()
+     
     
     print("Congratulations! You did it!")
         

@@ -56,6 +56,8 @@ class Show:
                 print(Show.arr[2][0], Show.arr[2][1], Show.arr[2][2])
         
     def check(self, user_position, user_letter, lives):
+        # checking to see if the entered letter is within the secret word
+        # if not, update the hangman, if so, move on the next check
         if(all(user_letter != i for i in Show.word)):
             Show.update_hangman(self, lives)
             print("Oh no! You've lost a life.")
@@ -64,6 +66,8 @@ class Show:
         else:
             user_position = int(user_position) - 1
             location = Show.word.index(user_letter)
+            # checking if the letter is in the right position
+            # if so, update the hidden word, if not, update the hangman
             if (location == user_position):
                 print("Great work!")
                 print(Show.update_word(self, user_position, user_letter))
@@ -78,7 +82,7 @@ class Show:
         return (all("#" != i for i in Show.word_arr))
     
     def hint(self):
-        #"bad", "gym", "eat", "one", "two", "ten", "fun", "war", "day", "eel"
+        # when a wrong choice is made, a hint is provided to assist the player
         match Show.word:
             case "bad":
                 print("HINT: Of poor quality or a low standard")
