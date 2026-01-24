@@ -1,7 +1,4 @@
 from execution import Show
-# LESSON: circular imports
-# 'space doesn't count as an element, it seperates characters
-# Dont experiment with new ideas because they might become fundamental to the logic
 def main():
 
     caller = Show()
