@@ -2,6 +2,7 @@ import random
 import math
 
 class Show:
+    attempts = 6
 
     # words that are open for play, & selecting a random word for the match
     char_arr = ["bad", "gym", "eat", "one", "two", "ten", "fun", "war", "day", "eel"]
@@ -59,6 +60,7 @@ class Show:
         # checking to see if the entered letter is within the secret word
         # if not, update the hangman, if so, move on the next check
         if(all(user_letter != i for i in Show.word)):
+            Show.attempts = Show.attempts - 1
             Show.update_hangman(self, lives)
             print("Oh no! You've lost a life.")
             Show.hint(self)
@@ -73,6 +75,7 @@ class Show:
                 print(Show.update_word(self, user_position, user_letter))
                 return
             else:
+                Show.attempts = Show.attempts - 1
                 Show.update_hangman(self, lives)
                 print("Oh no! You've lost a life.")
                 Show.hint(self)

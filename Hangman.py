@@ -12,19 +12,20 @@ def main():
     print("/   \\")
     print("Empty hangman as shown: ")
     caller.update_hangman("")
+    print(caller.word)
     
     # Game flow
-    lives = 6
+    #lives = 6
     while(True):
         guess = input("Take your best guess! Enter a position (1-3), space, then a letter: ")
         guess_arr = guess.split()
         guess_position = guess_arr[0]
         guess_letter = guess_arr[1]
-        caller.check(guess_position, guess_letter, lives)
-        lives -= 1
+        caller.check(guess_position, guess_letter, caller.attempts)
+        #lives -= 1
 
         #check to see if player lost
-        if(lives == 0):
+        if(caller.attempts == 0):
             print("Unfortunately you have lost :(")
             exit()
         # check to see if win has been reached
